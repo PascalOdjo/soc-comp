@@ -1,0 +1,1 @@
+function a(e,n){if(!e||!n)return"";const t=r=>new Date(r+"T00:00:00").toLocaleDateString(void 0,{month:"short",day:"numeric",year:"numeric"});return`${t(e)} – ${t(n)}`}function o(e){return e?new Date(e+"T00:00:00").toLocaleDateString(void 0,{month:"short",day:"numeric",year:"numeric"}):""}export{o as a,a as f};

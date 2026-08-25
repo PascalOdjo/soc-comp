@@ -1,70 +1,39 @@
-# Getting Started with Create React App
+# Soc-Comp
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Platform frontend connecting **societies** and **companies** for events, campaigns, restricted messaging, contract negotiation, and escrow-style payments.
 
-## Available Scripts
+## Stack
 
-In the project directory, you can run:
+- React 19 (Create React App)
+- React Router 7
+- Mock API persisted in `localStorage` ([`src/api/client.js`](src/api/client.js)) until a backend is available
 
-### `npm start`
+## Run locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Demo accounts
 
-### `npm test`
+| Role    | Email                         |
+|---------|-------------------------------|
+| Society | `contact@campusinnovators.edu` |
+| Company | `partnerships@novabrands.co`   |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+New registrations stay on **pending verification** with limited browse until you use **Dev: simulate approval email** on the pending page.
 
-### `npm run build`
+## Main flows (UI)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Auth** — work-email validation; register with GST (companies) or documents (societies).
+2. **Society** — home (AI suggestions), explore companies/tasks, apply to campaigns, post events, LinkedIn-style intro messages.
+3. **Company** — home, explore societies/events, apply to events, post tasks, intro messages.
+4. **Dashboard** — approve applications → opens messaging and collaboration record.
+5. **Collaboration** — agree to work → terms (accept/reject/propose) → AI contract draft → escrow (mock) → deliverables UI (proof/revision/dispute hooks for backend).
+6. **Messages** — content filter blocks email and phone numbers.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Next integration steps
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Replace mock client with REST/GraphQL and Google OAuth.
+- Wire GST verification API, file uploads, payment gateway, and scheduled jobs for deliverable timers/disputes.
